@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap"
-    rel="stylesheet">
+    rel="stylesheet"
+    crossorigin="anonymous">
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/dossier.css">
@@ -20,7 +21,17 @@
 </head>
 
 <body>
-
+  <div class="dossier-toolbar">
+    <div class="toolbar-brand">
+      <a class="toolbar-back" href="index.html">&larr; Back to Web Portfolio</a>
+      <span class="toolbar-hint">Click any section below to edit in-place before saving</span>
+    </div>
+    <div class="toolbar-actions">
+      <span id="pdf-status" class="toolbar-status" role="status" aria-live="polite"></span>
+      <button class="toolbar-btn" type="button" id="btn-print-dossier">Print</button>
+      <button class="toolbar-btn toolbar-btn-primary" type="button" id="btn-save-pdf">Save PDF</button>
+    </div>
+  </div>
 
     <div id="dossier-document" contenteditable="true" spellcheck="false">
 

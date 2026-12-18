@@ -421,6 +421,7 @@ async function saveDossierAsPdf(container, saveBtn) {
     setPdfStatus(`Saved PDF (${pages.length} pages)`, false, 4000);
   } catch (error) {
     console.error('PDF export failed:', error);
+    document.body.classList.remove('is-exporting-pdf');
     setPdfStatus('Direct PDF failed — opening Print dialog...', true);
     paginateDossier(container);
     window.print();
