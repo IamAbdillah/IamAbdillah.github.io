@@ -4,8 +4,12 @@
  */
 'use strict';
 
-const STORAGE_KEY = 'caed500c_dossier_pages_v3';
-const LEGACY_KEYS = ['caed500c_dossier_content_v1', 'caed500c_dossier_pages_v2'];
+const STORAGE_KEY = 'caed500c_dossier_pages_v4';
+const LEGACY_KEYS = [
+  'caed500c_dossier_content_v1',
+  'caed500c_dossier_pages_v2',
+  'caed500c_dossier_pages_v3'
+];
 
 document.addEventListener('DOMContentLoaded', async () => {
   const container = document.getElementById('dossier-document');
@@ -314,16 +318,127 @@ function initAutosave(container) {
   });
 }
 
+let pdfStatusTimer = null;
+
+function setPdfStatus(message, isError = false, autoClearMs = 0) {
+  const statusEl = document.getElementById('pdf-status');
+  if (!statusEl) return;
+  clearTimeout(pdfStatusTimer);
+  statusEl.textContent = message;
+  statusEl.classList.toggle('is-error', isError);
+  if (autoClearMs > 0) {
+    pdfStatusTimer = setTimeout(() => {
+      statusEl.textContent = '';
+      statusEl.classList.remove('is-error');
+    }, autoClearMs);
+  }
+}
+
+function nextFrame() {
+  return new Promise((resolve) => requestAnimationFrame(() => resolve()));
+}
+
+async function saveDossierAsPdf(container, saveBtn) {
+  const jsPDF = window.jspdf && window.jspdf.jsPDF;
+  const capture = window.html2canvas;
+
+  if (typeof jsPDF !== 'function' || typeof capture !== 'function') {
+    setPdfStatus('PDF library unavailable offline — opening Print dialog...');
+    paginateDossier(container);
+    window.print();
+    return;
+  }
+
+  const originalLabel = saveBtn.textContent;
+  const prevEditable = container.getAttribute('contenteditable');
+  const originalScrollX = window.scrollX;
+  const originalScrollY = window.scrollY;
+
+  saveBtn.disabled = true;
+  saveBtn.textContent = 'Generating PDF...';
+  setPdfStatus('Preparing A4 pages...');
+
+  if (document.activeElement instanceof HTMLElement) {
+    document.activeElement.blur();
+  }
+  const selection = window.getSelection();
+  if (selection) {
+    selection.removeAllRanges();
+  }
+
+  try {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+
+    container.setAttribute('contenteditable', 'false');
+    document.body.classList.add('is-exporting-pdf');
+    window.scrollTo(0, 0);
+    await nextFrame();
+
+    paginateDossier(container);
+    await nextFrame();
+
+    const pages = Array.from(container.querySelectorAll(':scope > .page'));
+    if (!pages.length) {
+      throw new Error('No dossier pages found to export.');
+    }
+
+    const pdf = new jsPDF({
+      orientation: 'portrait',
+      unit: 'mm',
+      format: 'a4',
+      compress: true
+    });
+
+    const pageWidthMm = pdf.internal.pageSize.getWidth();
+    const pageHeightMm = pdf.internal.pageSize.getHeight();
+    const docWidth = document.documentElement.scrollWidth;
+    const docHeight = document.documentElement.scrollHeight;
+
+    for (let index = 0; index < pages.length; index++) {
+      setPdfStatus(`Rendering page ${index + 1} of ${pages.length}...`);
+
+      const canvas = await capture(pages[index], {
+        scale: 2,
+        useCORS: true,
+        logging: false,
+        backgroundColor: null,
+        scrollX: 0,
+        scrollY: 0,
+        windowWidth: docWidth,
+        windowHeight: docHeight
+      });
+
+      const imgData = canvas.toDataURL('image/png');
+      if (index > 0) {
+        pdf.addPage('a4', 'portrait');
+      }
+      pdf.addImage(imgData, 'PNG', 0, 0, pageWidthMm, pageHeightMm, undefined, 'FAST');
+    }
+
+    pdf.save('Abdillah-Pangcatan-Moti-CAED500c-Portfolio.pdf');
+    setPdfStatus(`Saved PDF (${pages.length} pages)`, false, 4000);
+  } catch (error) {
+    console.error('PDF export failed:', error);
+    setPdfStatus('Direct PDF failed — opening Print dialog...', true);
+    paginateDossier(container);
+    window.print();
+  } finally {
+    document.body.classList.remove('is-exporting-pdf');
+    if (prevEditable !== null) {
+      container.setAttribute('contenteditable', prevEditable);
+    }
+    paginateDossier(container);
+    window.scrollTo(originalScrollX, originalScrollY);
+    saveBtn.disabled = false;
+    saveBtn.textContent = originalLabel;
+  }
+}
+
 function initToolbar(container) {
   const printBtn = document.getElementById('btn-print-dossier');
-  const reflowBtn = document.getElementById('btn-reflow-dossier');
-  const resetBtn = document.getElementById('btn-reset-dossier');
-
-  if (reflowBtn) {
-    reflowBtn.addEventListener('click', () => {
-      paginateDossier(container);
-    });
-  }
+  const savePdfBtn = document.getElementById('btn-save-pdf');
 
   if (printBtn) {
     printBtn.addEventListener('click', () => {
@@ -332,14 +447,9 @@ function initToolbar(container) {
     });
   }
 
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch {
-        // Ignore storage errors
-      }
-      window.location.reload();
+  if (savePdfBtn) {
+    savePdfBtn.addEventListener('click', () => {
+      saveDossierAsPdf(container, savePdfBtn);
     });
   }
 

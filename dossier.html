@@ -14,421 +14,425 @@
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/dossier.css">
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@2.6.6/dist/html2canvas-pro.min.js" defer></script>
   <script src="js/dossier.js" defer></script>
 </head>
 
 <body>
-  <div class="dossier-toolbar">
-    <div class="toolbar-brand">
-      <a class="toolbar-back" href="index.html">&larr; Back to Web Portfolio</a>
-      <span class="toolbar-hint">Click any section below to edit in-place before printing</span>
+
+
+    <div id="dossier-document" contenteditable="true" spellcheck="false">
+
+      <!-- PAGE 1: COVER PAGE & TABLE OF CONTENTS -->
+      <section class="page" data-section-page="1">
+        <div class="page-content">
+          <div id="sec-cover" class="cover-block">
+            <p class="cover-tag">University of Mindanao • CAED 500c • Career Portfolio</p>
+            <h1 class="cover-title">Abdillah Pangcatan Moti</h1>
+            <p class="cover-subtitle">Junior Software Developer — Full-Stack Web Engineering &amp; AI-Assisted Workflows
+            </p>
+            <dl class="cover-meta-grid">
+              <div class="cover-meta-item">
+                <dt>Code</dt>
+                <dd class="tabular">1114</dd>
+              </div>
+              <div class="cover-meta-item">
+                <dt>Program</dt>
+                <dd>Bachelor of Science in Information Technology (4th Year)</dd>
+              </div>
+              <div class="cover-meta-item">
+                <dt>Location</dt>
+                <dd>Davao City, Philippines</dd>
+              </div>
+              <div class="cover-meta-item">
+                <dt>Contact</dt>
+                <dd class="tabular">0948994031 • motiabdillah@gmail.com</dd>
+              </div>
+              <div class="cover-meta-item cover-meta-wide">
+                <dt>GitHub</dt>
+                <dd>https://github.com/IamAbdillah</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="cover-highlights">
+            <div class="highlight-col">
+              <p class="highlight-label">Core Engineering</p>
+              <p class="highlight-text">ASP.NET Core 9.0 MVC, C#, PHP 8+, Python, Laravel, JavaScript (ES6+), MySQL
+                &amp;
+                PostgreSQL.</p>
+            </div>
+            <div class="highlight-col">
+              <p class="highlight-label">Shipped Systems</p>
+              <p class="highlight-text">ProVMS (Live Procurement Portal) &amp; PhishCatch (Hybrid URL Threat Detector).
+              </p>
+            </div>
+            <div class="highlight-col">
+              <p class="highlight-label">Submission Profile</p>
+              <p class="highlight-text">University of Mindanao BSIT Career Portfolio · Davao City · Code 1114.</p>
+            </div>
+          </div>
+
+          <h2 id="sec-toc" class="section-title">2. Table of Contents</h2>
+          <table class="toc-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 12%;">Sec.</th>
+                <th scope="col" style="width: 74%;">Portfolio Component</th>
+                <th scope="col" class="toc-page-col" style="width: 14%;">Page</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tabular">1</td>
+                <td><a class="toc-link" href="#sec-cover">Cover Page</a></td>
+                <td class="toc-page-col tabular">1</td>
+              </tr>
+              <tr>
+                <td class="tabular">2</td>
+                <td><a class="toc-link" href="#sec-toc">Table of Contents</a></td>
+                <td class="toc-page-col tabular">1</td>
+              </tr>
+              <tr>
+                <td class="tabular">3</td>
+                <td><a class="toc-link" href="#sec-letter">Cover Letter (Application Letter)</a></td>
+                <td class="toc-page-col tabular">2</td>
+              </tr>
+              <tr>
+                <td class="tabular">4</td>
+                <td><a class="toc-link" href="#sec-resume">Resume (ATS &amp; Rubric-Aligned)</a></td>
+                <td class="toc-page-col tabular">3</td>
+              </tr>
+              <tr>
+                <td class="tabular">5</td>
+                <td><a class="toc-link" href="#sec-artifacts">Artifacts and Evidences</a></td>
+                <td class="toc-page-col tabular">4</td>
+              </tr>
+              <tr>
+                <td class="tabular">6</td>
+                <td><a class="toc-link" href="#sec-goals">Professional Goals (6 CAED Pillars)</a></td>
+                <td class="toc-page-col tabular">4</td>
+              </tr>
+              <tr>
+                <td class="tabular">7</td>
+                <td><a class="toc-link" href="#sec-samples">Work Samples (ProVMS &amp; PhishCatch)</a></td>
+                <td class="toc-page-col tabular">4</td>
+              </tr>
+              <tr>
+                <td class="tabular">8</td>
+                <td><a class="toc-link" href="#sec-rubric">Ratings and Evaluation (Self-Assessment Rubric)</a></td>
+                <td class="toc-page-col tabular">4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer class="page-footer">
+          <span>Abdillah Pangcatan Moti — Career Portfolio (CAED 500c)</span>
+          <span data-page-counter>Page 1 of 4</span>
+        </footer>
+      </section>
+
+      <!-- PAGE 2: COVER LETTER -->
+      <section class="page" data-section-page="2">
+        <div class="page-content">
+          <h2 id="sec-letter" class="section-title">3. Cover Letter</h2>
+          <div class="letter-block">
+            <div class="letter-top-row">
+              <p class="letter-date">December 18, 2026</p>
+              <p class="letter-code">CAED 500c • Code: 1114</p>
+            </div>
+
+            <p class="letter-recipient">
+              <strong>MRS. JANE DOE</strong><br>
+              Hiring Manager / Human Resources Department<br>
+              Nowhere Company<br>
+              Davao City 8000, Philippines
+            </p>
+
+            <p class="letter-salutation">Dear Mrs. Doe:</p>
+
+            <div class="letter-body">
+              <p>I am writing with strong enthusiasm to submit my application for the Junior Software Developer position
+                at Nowhere Company. As a fourth-year Bachelor of Science in Information Technology student at the
+                University of Mindanao with hands-on experience designing, developing, and deploying full-stack web
+                applications, I am eager to bring my technical foundation and problem-solving mindset to your
+                engineering
+                team.</p>
+              <p>As reflected in my enclosed resume, I have built end-to-end software systems that translate real-world
+                operational needs into secure, maintainable code. Through my capstone and academic projects—most notably
+                <em>ProVMS</em> (a procurement and vendor management platform) and <em>PhishCatch</em> (a hybrid
+                phishing
+                and URL threat detection portal)—I have developed proficiency across JavaScript (ES6+), SQL, HTML5,
+                CSS3,
+                C#, ASP.NET Core 9.0 MVC, Entity Framework Core, PHP 8+, Python, Laravel, Tailwind CSS, PostgreSQL, and
+                MySQL. I also leverage Git and GitHub version control alongside AI-assisted development workflows to
+                accelerate prototyping, debugging, and thorough code review.
+              </p>
+              <p>Beyond technical execution, I am comfortable enforcing role-based access control, designing normalized
+                relational schemas, integrating RESTful APIs such as VirusTotal v3, and delivering automated PDF reports
+                and analytics dashboards. I thrive in collaborative Agile environments where clear documentation, peer
+                feedback, and continuous learning drive high-quality software delivery.</p>
+              <p>In closing, I would welcome the opportunity to meet with you to discuss how my skills and dedication
+                can
+                contribute to Nowhere Company. Thank you very much for your time and consideration. You may reach me
+                directly on my mobile number at <strong>0948994031</strong> or via email at
+                <strong>motiabdillah@gmail.com</strong>.
+              </p>
+            </div>
+
+            <p class="letter-closing">Sincerely,</p>
+            <div class="signature-space"></div>
+            <p class="letter-signoff"><strong>ABDILLAH PANGCATAN MOTI</strong><br>Applicant</p>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <span>Abdillah Pangcatan Moti — Career Portfolio (CAED 500c)</span>
+          <span data-page-counter>Page 2 of 4</span>
+        </footer>
+      </section>
+
+      <!-- PAGE 3: COMPLETE SINGLE-PAGE RESUME -->
+      <section class="page" data-section-page="3">
+        <div class="page-content">
+          <h2 id="sec-resume" class="section-title">4. Resume</h2>
+
+          <div class="resume-masthead">
+            <div>
+              <p class="resume-name">ABDILLAH PANGCATAN MOTI</p>
+              <p class="resume-role">Junior Software Developer</p>
+            </div>
+            <p class="resume-contact-stack tabular">
+              Davao City, Philippines • 0948994031<br>
+              motiabdillah@gmail.com • https://github.com/IamAbdillah
+            </p>
+          </div>
+
+          <h3 class="sub-heading">Career Objective / Summary</h3>
+          <p class="prose-copy">Detail-oriented Junior Software Developer and fourth-year BSIT student seeking an
+            opportunity to contribute foundational expertise in full-stack web development, relational database design,
+            and AI-assisted development workflows. Committed to writing clean, secure, and maintainable code while
+            collaborating effectively within Agile engineering teams to deliver reliable, user-focused applications.</p>
+
+          <h3 class="sub-heading">Educational Background</h3>
+          <div class="entry-row">
+            <span class="entry-title">Bachelor of Science in Information Technology — 4th Year</span>
+          </div>
+          <p class="tech-line">University of Mindanao — Davao City, Philippines</p>
+
+          <h3 class="sub-heading">Work Experience &amp; Software Projects (Latest to Oldest)</h3>
+          <div class="entry-row">
+            <span class="entry-title">ProVMS — Procurement &amp; Vendor Management System</span>
+            <span class="entry-meta">http://erprovms.runasp.net • [Year]</span>
+          </div>
+          <p class="tech-line">Tech Stack: ASP.NET Core 9.0 MVC, C#, Entity Framework Core (Pomelo), MySQL, Bootstrap 5,
+            Chart.js</p>
+          <ul>
+            <li>Developed a full-stack procurement and vendor management web application digitizing vendor onboarding
+              and
+              accreditation, catalog requisitions, purchase order issuance, delivery tracking, and 5-star supplier
+              evaluations.</li>
+            <li>Implemented hybrid Cookie/JWT authentication with BCrypt password hashing and policy-based role access
+              control (Admin, Finance, Procurement, User, Vendor) enforced across Razor views and controller endpoints.
+            </li>
+            <li>Engineered department budget pre-encumbrance checks, automated iText7 PDF purchase order generation,
+              immutable financial audit-trail logging, and real-time Chart.js procurement analytics.</li>
+          </ul>
+
+          <div class="entry-row">
+            <span class="entry-title">PhishCatch — Phishing &amp; URL Threat Detection Portal</span>
+            <span class="entry-meta">https://github.com/IamAbdillah/PhishCatch • [Year]</span>
+          </div>
+          <p class="tech-line">Tech Stack: Python, PHP 8+, MySQL (PDO), JavaScript, HTML/CSS, Chart.js, VirusTotal API
+          </p>
+          <ul>
+            <li>Built a hybrid URL threat analysis engine integrating the VirusTotal v3 REST API with a custom local
+              heuristic scanner to detect brand impersonation, typosquatting, suspicious trap keywords, raw IP
+              hostnames,
+              and high-risk TLDs.</li>
+            <li>Developed a web portal featuring an animated threat-score gauge, category-specific cybersecurity
+              educational checklists, MySQL audit logging with self-healing schema initialization, and an authenticated
+              admin analytics dashboard with Chart.js visualizations.</li>
+          </ul>
+
+          <h3 class="sub-heading">Skills</h3>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" style="width: 30%;">Category</th>
+                <th scope="col">Technologies &amp; Tools</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Languages</th>
+                <td>JavaScript (ES6+), SQL, HTML5, CSS3, C#, PHP 8+, Python</td>
+              </tr>
+              <tr>
+                <th scope="row">Frameworks &amp; Libraries</th>
+                <td>Laravel, Tailwind CSS, ASP.NET Core 9.0 MVC, Entity Framework Core, Bootstrap 5, Chart.js</td>
+              </tr>
+              <tr>
+                <th scope="row">Databases</th>
+                <td>PostgreSQL, MySQL</td>
+              </tr>
+              <tr>
+                <th scope="row">Developer Tools &amp; Workflows</th>
+                <td>Git, GitHub, REST APIs, VS Code, AI-Assisted Development Workflows</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer class="page-footer">
+          <span>Abdillah Pangcatan Moti — Career Portfolio (CAED 500c)</span>
+          <span data-page-counter>Page 3 of 4</span>
+        </footer>
+      </section>
+
+      <!-- PAGE 4: ARTIFACTS, PROFESSIONAL GOALS, WORK SAMPLES & EVALUATION -->
+      <section class="page page-dense" data-section-page="4">
+        <div class="page-content">
+          <h2 id="sec-artifacts" class="section-title">5. Artifacts and Evidences</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" style="width: 28%;">Artifact / Evidence</th>
+                <th scope="col" style="width: 44%;">Description / Link</th>
+                <th scope="col" style="width: 28%;">To Attach</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Live Deployment — ProVMS</strong></td>
+                <td>http://erprovms.runasp.net</td>
+                <td>UI screenshots &amp; PO sample PDF</td>
+              </tr>
+              <tr>
+                <td><strong>Source Repository — PhishCatch</strong></td>
+                <td>https://github.com/IamAbdillah/PhishCatch</td>
+                <td>Threat gauge &amp; dashboard screenshots</td>
+              </tr>
+              <tr>
+                <td><strong>GitHub Profile</strong></td>
+                <td>https://github.com/IamAbdillah</td>
+                <td>Contribution summary screenshot</td>
+              </tr>
+              <tr>
+                <td><strong>Certificates &amp; Awards</strong></td>
+                <td>Academic honors, certifications, OJT records</td>
+                <td>Scanned copies / PDFs</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 id="sec-goals" class="section-title">6. Professional Goals</h2>
+          <p class="goals-intro">Aligned with the six career-planning pillars in the University of Mindanao CAED 500c
+            framework for aspiring software developers in Davao City:</p>
+          <div class="goals-grid">
+            <div class="goal-cell">
+              <h3 class="goal-title">Career Advancement</h3>
+              <p class="goal-copy">Graduate with my BSIT degree, secure a Junior Software Developer role, and grow into
+                a
+                mid-level Full-Stack Engineer within 3–5 years owning production architecture.</p>
+            </div>
+            <div class="goal-cell">
+              <h3 class="goal-title">Financial Stability</h3>
+              <p class="goal-copy">Maintain a disciplined monthly budget, sustain an emergency reserve, and allocate
+                savings toward certifications and long-term financial independence.</p>
+            </div>
+            <div class="goal-cell">
+              <h3 class="goal-title">Health and Wellness</h3>
+              <p class="goal-copy">Sustain sprint-cycle balance through regular physical exercise, ergonomic workstation
+                habits, adequate sleep, and consistent mental recovery.</p>
+            </div>
+            <div class="goal-cell">
+              <h3 class="goal-title">Added Skills</h3>
+              <p class="goal-copy">Deepen expertise in cloud deployment, automated testing, cybersecurity fundamentals,
+                and responsible AI-assisted engineering workflows.</p>
+            </div>
+            <div class="goal-cell">
+              <h3 class="goal-title">Community Engagement</h3>
+              <p class="goal-copy">Contribute to open-source projects, mentor fellow BSIT students in Davao City, and
+                build practical web tools solving everyday local problems.</p>
+            </div>
+            <div class="goal-cell">
+              <h3 class="goal-title">Personal Satisfaction</h3>
+              <p class="goal-copy">Celebrate milestones with family, continue learning through personal builds, and
+                pursue
+                work combining creativity, growth, and real-world impact.</p>
+            </div>
+          </div>
+
+          <h2 id="sec-samples" class="section-title">7. Work Samples (Case Studies)</h2>
+          <div class="samples-grid">
+            <div class="work-sample-item">
+              <h3 class="sub-heading">ProVMS — Procurement &amp; Vendor Management</h3>
+              <p><strong>Problem &amp; Objective:</strong> Eliminates delayed approvals, scattered vendor records, and
+                poor budget visibility by digitizing onboarding, requisitions, purchase orders, deliveries, and 5-star
+                evaluations.</p>
+              <p><strong>Architecture &amp; Security:</strong> ASP.NET Core 9.0 MVC, C#, EF Core (Pomelo), MySQL,
+                Bootstrap 5, and Chart.js. Features hybrid Cookie/JWT auth, BCrypt hashing, 5-role RBAC, budget
+                pre-encumbrance checks, iText7 PDF POs, and immutable audit trails.</p>
+            </div>
+
+            <div class="work-sample-item">
+              <h3 class="sub-heading">PhishCatch — URL Threat Detection Portal</h3>
+              <p><strong>Problem &amp; Objective:</strong> Helps everyday users spot deceptive phishing URLs through
+                fast
+                automated analysis and clear security education.</p>
+              <p><strong>Architecture &amp; Features:</strong> Python, PHP 8+, MySQL (PDO), JavaScript, Chart.js, and
+                VirusTotal v3 REST API paired with local heuristics for brand spoofing, typosquatting, trap words, IP
+                hosts, and risky TLDs—plus a threat gauge and authenticated admin dashboard.</p>
+            </div>
+          </div>
+
+          <h2 id="sec-rubric" class="section-title">8. Ratings and Evaluation (Self-Assessment Rubric)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" style="width: 28%;">Criterion</th>
+                <th scope="col" style="width: 54%;">Portfolio Readiness Check</th>
+                <th scope="col" style="width: 18%;">Self-Rating</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cover Letter — Form &amp; Content</strong></td>
+                <td>Includes date, recipient block, honorific salutation with colon, structured body paragraphs, closing
+                  with contact info, and signature space.</td>
+                <td class="tabular">[ 10/ 10 ]</td>
+              </tr>
+              <tr>
+                <td><strong>Cover Letter — Function &amp; Mechanics</strong></td>
+                <td>Clear audience and purpose, professional tone, proper grammar, and editorial serif typography.</td>
+                <td class="tabular">[ 20/ 20 ]</td>
+              </tr>
+              <tr>
+                <td><strong>Resume — Completeness</strong></td>
+                <td>Includes name, contact info, email, summary, education, software projects, and categorized technical
+                  skills.</td>
+                <td class="tabular">[ 28/ 28 ]</td>
+              </tr>
+              <tr>
+                <td><strong>Portfolio Organization</strong></td>
+                <td>Follows UM CAED 500c sequence: Cover Page, TOC, Cover Letter, Resume, Artifacts, Professional Goals,
+                  Work Samples, Evaluation.</td>
+                <td>Complete</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer class="page-footer">
+          <span>Abdillah Pangcatan Moti — Career Portfolio (CAED 500c)</span>
+          <span data-page-counter>Page 4 of 4</span>
+        </footer>
+      </section>
+
     </div>
-    <div class="toolbar-actions">
-
-      <button class="toolbar-btn toolbar-btn-primary" type="button" id="btn-print-dossier">Print / Save PDF</button>
-    </div>
-  </div>
-
-  <div id="dossier-document" contenteditable="true">
-
-    <!-- PAGE 1: COVER PAGE & TABLE OF CONTENTS -->
-    <section class="page" data-section-page="1">
-      <div class="page-content">
-        <div id="sec-cover" class="cover-block">
-          <p class="cover-tag">University of Mindanao • CAED 500c • Career Portfolio</p>
-          <h1 class="cover-title">Abdillah Pangcatan Moti</h1>
-          <p class="cover-subtitle">Junior Software Developer — Full-Stack Web Engineering &amp; AI-Assisted Workflows
-          </p>
-          <dl class="cover-meta-grid">
-            <div class="cover-meta-item">
-              <dt>Code</dt>
-              <dd class="tabular">1114</dd>
-            </div>
-            <div class="cover-meta-item">
-              <dt>Program</dt>
-              <dd>Bachelor of Science in Information Technology (4th Year)</dd>
-            </div>
-            <div class="cover-meta-item">
-              <dt>Location</dt>
-              <dd>Davao City, Philippines</dd>
-            </div>
-            <div class="cover-meta-item">
-              <dt>Contact</dt>
-              <dd class="tabular">0948994031 • motiabdillah@gmail.com</dd>
-            </div>
-            <div class="cover-meta-item cover-meta-wide">
-              <dt>GitHub</dt>
-              <dd>https://github.com/IamAbdillah</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="cover-highlights">
-          <div class="highlight-col">
-            <p class="highlight-label">Core Engineering</p>
-            <p class="highlight-text">ASP.NET Core 9.0 MVC, C#, PHP 8+, Python, Laravel, JavaScript (ES6+), MySQL &amp;
-              PostgreSQL.</p>
-          </div>
-          <div class="highlight-col">
-            <p class="highlight-label">Shipped Systems</p>
-            <p class="highlight-text">ProVMS (Live Procurement Portal) &amp; PhishCatch (Hybrid URL Threat Detector).
-            </p>
-          </div>
-          <div class="highlight-col">
-            <p class="highlight-label">Submission Profile</p>
-            <p class="highlight-text">University of Mindanao BSIT Career Portfolio · Davao City · Code 1114.</p>
-          </div>
-        </div>
-
-        <h2 id="sec-toc" class="section-title">2. Table of Contents</h2>
-        <table class="toc-table">
-          <thead>
-            <tr>
-              <th scope="col" style="width: 12%;">Sec.</th>
-              <th scope="col" style="width: 74%;">Portfolio Component</th>
-              <th scope="col" class="toc-page-col" style="width: 14%;">Page</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="tabular">1</td>
-              <td><a class="toc-link" href="#sec-cover">Cover Page</a></td>
-              <td class="toc-page-col tabular">1</td>
-            </tr>
-            <tr>
-              <td class="tabular">2</td>
-              <td><a class="toc-link" href="#sec-toc">Table of Contents</a></td>
-              <td class="toc-page-col tabular">1</td>
-            </tr>
-            <tr>
-              <td class="tabular">3</td>
-              <td><a class="toc-link" href="#sec-letter">Cover Letter (Application Letter)</a></td>
-              <td class="toc-page-col tabular">2</td>
-            </tr>
-            <tr>
-              <td class="tabular">4</td>
-              <td><a class="toc-link" href="#sec-resume">Resume (ATS &amp; Rubric-Aligned)</a></td>
-              <td class="toc-page-col tabular">3</td>
-            </tr>
-            <tr>
-              <td class="tabular">5</td>
-              <td><a class="toc-link" href="#sec-artifacts">Artifacts and Evidences</a></td>
-              <td class="toc-page-col tabular">4</td>
-            </tr>
-            <tr>
-              <td class="tabular">6</td>
-              <td><a class="toc-link" href="#sec-goals">Professional Goals (6 CAED Pillars)</a></td>
-              <td class="toc-page-col tabular">4</td>
-            </tr>
-            <tr>
-              <td class="tabular">7</td>
-              <td><a class="toc-link" href="#sec-samples">Work Samples (ProVMS &amp; PhishCatch)</a></td>
-              <td class="toc-page-col tabular">4</td>
-            </tr>
-            <tr>
-              <td class="tabular">8</td>
-              <td><a class="toc-link" href="#sec-rubric">Ratings and Evaluation (Self-Assessment Rubric)</a></td>
-              <td class="toc-page-col tabular">4</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <footer class="page-footer">
-        <span>Abdillah Pangcatan Moti — Career Portfolio (CAED 500c)</span>
-        <span data-page-counter>Page 1 of 4</span>
-      </footer>
-    </section>
-
-    <!-- PAGE 2: COVER LETTER -->
-    <section class="page" data-section-page="2">
-      <div class="page-content">
-        <h2 id="sec-letter" class="section-title">3. Cover Letter</h2>
-        <div class="letter-block">
-          <div class="letter-top-row">
-            <p class="letter-date">December 18, 2026</p>
-            <p class="letter-code">CAED 500c • Code: 1114</p>
-          </div>
-
-          <p class="letter-recipient">
-            <strong>MRS. JANE DOE</strong><br>
-            Hiring Manager / Human Resources Department<br>
-            Nowhere Company<br>
-            Davao City 8000, Philippines
-          </p>
-
-          <p class="letter-salutation">Dear Mrs. Doe:</p>
-
-          <div class="letter-body">
-            <p>I am writing with strong enthusiasm to submit my application for the Junior Software Developer position
-              at Nowhere Company. As a fourth-year Bachelor of Science in Information Technology student at the
-              University of Mindanao with hands-on experience designing, developing, and deploying full-stack web
-              applications, I am eager to bring my technical foundation and problem-solving mindset to your engineering
-              team.</p>
-            <p>As reflected in my enclosed resume, I have built end-to-end software systems that translate real-world
-              operational needs into secure, maintainable code. Through my capstone and academic projects—most notably
-              <em>ProVMS</em> (a procurement and vendor management platform) and <em>PhishCatch</em> (a hybrid phishing
-              and URL threat detection portal)—I have developed proficiency across JavaScript (ES6+), SQL, HTML5, CSS3,
-              C#, ASP.NET Core 9.0 MVC, Entity Framework Core, PHP 8+, Python, Laravel, Tailwind CSS, PostgreSQL, and
-              MySQL. I also leverage Git and GitHub version control alongside AI-assisted development workflows to
-              accelerate prototyping, debugging, and thorough code review.
-            </p>
-            <p>Beyond technical execution, I am comfortable enforcing role-based access control, designing normalized
-              relational schemas, integrating RESTful APIs such as VirusTotal v3, and delivering automated PDF reports
-              and analytics dashboards. I thrive in collaborative Agile environments where clear documentation, peer
-              feedback, and continuous learning drive high-quality software delivery.</p>
-            <p>In closing, I would welcome the opportunity to meet with you to discuss how my skills and dedication can
-              contribute to Nowhere Company. Thank you very much for your time and consideration. You may reach me
-              directly on my mobile number at <strong>0948994031</strong> or via email at
-              <strong>motiabdillah@gmail.com</strong>.
-            </p>
-          </div>
-
-          <p class="letter-closing">Sincerely,</p>
-          <div class="signature-space"></div>
-          <p class="letter-signoff"><strong>ABDILLAH PANGCATAN MOTI</strong><br>Applicant</p>
-        </div>
-      </div>
-
-      <footer class="page-footer">
-        <span>Abdillah Pangcatan Moti — Career Portfolio (CAED 500c)</span>
-        <span data-page-counter>Page 2 of 4</span>
-      </footer>
-    </section>
-
-    <!-- PAGE 3: COMPLETE SINGLE-PAGE RESUME -->
-    <section class="page" data-section-page="3">
-      <div class="page-content">
-        <h2 id="sec-resume" class="section-title">4. Resume</h2>
-
-        <div class="resume-masthead">
-          <div>
-            <p class="resume-name">ABDILLAH PANGCATAN MOTI</p>
-            <p class="resume-role">Junior Software Developer</p>
-          </div>
-          <p class="resume-contact-stack tabular">
-            Davao City, Philippines • 0948994031<br>
-            motiabdillah@gmail.com • https://github.com/IamAbdillah
-          </p>
-        </div>
-
-        <h3 class="sub-heading">Career Objective / Summary</h3>
-        <p class="prose-copy">Detail-oriented Junior Software Developer and fourth-year BSIT student seeking an
-          opportunity to contribute foundational expertise in full-stack web development, relational database design,
-          and AI-assisted development workflows. Committed to writing clean, secure, and maintainable code while
-          collaborating effectively within Agile engineering teams to deliver reliable, user-focused applications.</p>
-
-        <h3 class="sub-heading">Educational Background</h3>
-        <div class="entry-row">
-          <span class="entry-title">Bachelor of Science in Information Technology — 4th Year</span>
-        </div>
-        <p class="tech-line">University of Mindanao — Davao City, Philippines</p>
-
-        <h3 class="sub-heading">Work Experience &amp; Software Projects (Latest to Oldest)</h3>
-        <div class="entry-row">
-          <span class="entry-title">ProVMS — Procurement &amp; Vendor Management System</span>
-          <span class="entry-meta">http://erprovms.runasp.net • [Year]</span>
-        </div>
-        <p class="tech-line">Tech Stack: ASP.NET Core 9.0 MVC, C#, Entity Framework Core (Pomelo), MySQL, Bootstrap 5,
-          Chart.js</p>
-        <ul>
-          <li>Developed a full-stack procurement and vendor management web application digitizing vendor onboarding and
-            accreditation, catalog requisitions, purchase order issuance, delivery tracking, and 5-star supplier
-            evaluations.</li>
-          <li>Implemented hybrid Cookie/JWT authentication with BCrypt password hashing and policy-based role access
-            control (Admin, Finance, Procurement, User, Vendor) enforced across Razor views and controller endpoints.
-          </li>
-          <li>Engineered department budget pre-encumbrance checks, automated iText7 PDF purchase order generation,
-            immutable financial audit-trail logging, and real-time Chart.js procurement analytics.</li>
-        </ul>
-
-        <div class="entry-row">
-          <span class="entry-title">PhishCatch — Phishing &amp; URL Threat Detection Portal</span>
-          <span class="entry-meta">https://github.com/IamAbdillah/PhishCatch • [Year]</span>
-        </div>
-        <p class="tech-line">Tech Stack: Python, PHP 8+, MySQL (PDO), JavaScript, HTML/CSS, Chart.js, VirusTotal API</p>
-        <ul>
-          <li>Built a hybrid URL threat analysis engine integrating the VirusTotal v3 REST API with a custom local
-            heuristic scanner to detect brand impersonation, typosquatting, suspicious trap keywords, raw IP hostnames,
-            and high-risk TLDs.</li>
-          <li>Developed a web portal featuring an animated threat-score gauge, category-specific cybersecurity
-            educational checklists, MySQL audit logging with self-healing schema initialization, and an authenticated
-            admin analytics dashboard with Chart.js visualizations.</li>
-        </ul>
-
-        <h3 class="sub-heading">Skills</h3>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col" style="width: 30%;">Category</th>
-              <th scope="col">Technologies &amp; Tools</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Languages</th>
-              <td>JavaScript (ES6+), SQL, HTML5, CSS3, C#, PHP 8+, Python</td>
-            </tr>
-            <tr>
-              <th scope="row">Frameworks &amp; Libraries</th>
-              <td>Laravel, Tailwind CSS, ASP.NET Core 9.0 MVC, Entity Framework Core, Bootstrap 5, Chart.js</td>
-            </tr>
-            <tr>
-              <th scope="row">Databases</th>
-              <td>PostgreSQL, MySQL</td>
-            </tr>
-            <tr>
-              <th scope="row">Developer Tools &amp; Workflows</th>
-              <td>Git, GitHub, REST APIs, VS Code, AI-Assisted Development Workflows</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <footer class="page-footer">
-        <span>Abdillah Pangcatan Moti — Career Portfolio (CAED 500c)</span>
-        <span data-page-counter>Page 3 of 4</span>
-      </footer>
-    </section>
-
-    <!-- PAGE 4: ARTIFACTS, PROFESSIONAL GOALS, WORK SAMPLES & EVALUATION -->
-    <section class="page page-dense" data-section-page="4">
-      <div class="page-content">
-        <h2 id="sec-artifacts" class="section-title">5. Artifacts and Evidences</h2>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col" style="width: 28%;">Artifact / Evidence</th>
-              <th scope="col" style="width: 44%;">Description / Link</th>
-              <th scope="col" style="width: 28%;">To Attach</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Live Deployment — ProVMS</strong></td>
-              <td>http://erprovms.runasp.net</td>
-              <td>UI screenshots &amp; PO sample PDF</td>
-            </tr>
-            <tr>
-              <td><strong>Source Repository — PhishCatch</strong></td>
-              <td>https://github.com/IamAbdillah/PhishCatch</td>
-              <td>Threat gauge &amp; dashboard screenshots</td>
-            </tr>
-            <tr>
-              <td><strong>GitHub Profile</strong></td>
-              <td>https://github.com/IamAbdillah</td>
-              <td>Contribution summary screenshot</td>
-            </tr>
-            <tr>
-              <td><strong>Certificates &amp; Awards</strong></td>
-              <td>Academic honors, certifications, OJT records</td>
-              <td>Scanned copies / PDFs</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h2 id="sec-goals" class="section-title">6. Professional Goals</h2>
-        <p class="goals-intro">Aligned with the six career-planning pillars in the University of Mindanao CAED 500c
-          framework for aspiring software developers in Davao City:</p>
-        <div class="goals-grid">
-          <div class="goal-cell">
-            <h3 class="goal-title">Career Advancement</h3>
-            <p class="goal-copy">Graduate with my BSIT degree, secure a Junior Software Developer role, and grow into a
-              mid-level Full-Stack Engineer within 3–5 years owning production architecture.</p>
-          </div>
-          <div class="goal-cell">
-            <h3 class="goal-title">Financial Stability</h3>
-            <p class="goal-copy">Maintain a disciplined monthly budget, sustain an emergency reserve, and allocate
-              savings toward certifications and long-term financial independence.</p>
-          </div>
-          <div class="goal-cell">
-            <h3 class="goal-title">Health and Wellness</h3>
-            <p class="goal-copy">Sustain sprint-cycle balance through regular physical exercise, ergonomic workstation
-              habits, adequate sleep, and consistent mental recovery.</p>
-          </div>
-          <div class="goal-cell">
-            <h3 class="goal-title">Added Skills</h3>
-            <p class="goal-copy">Deepen expertise in cloud deployment, automated testing, cybersecurity fundamentals,
-              and responsible AI-assisted engineering workflows.</p>
-          </div>
-          <div class="goal-cell">
-            <h3 class="goal-title">Community Engagement</h3>
-            <p class="goal-copy">Contribute to open-source projects, mentor fellow BSIT students in Davao City, and
-              build practical web tools solving everyday local problems.</p>
-          </div>
-          <div class="goal-cell">
-            <h3 class="goal-title">Personal Satisfaction</h3>
-            <p class="goal-copy">Celebrate milestones with family, continue learning through personal builds, and pursue
-              work combining creativity, growth, and real-world impact.</p>
-          </div>
-        </div>
-
-        <h2 id="sec-samples" class="section-title">7. Work Samples (Case Studies)</h2>
-        <div class="samples-grid">
-          <div class="work-sample-item">
-            <h3 class="sub-heading">ProVMS — Procurement &amp; Vendor Management</h3>
-            <p><strong>Problem &amp; Objective:</strong> Eliminates delayed approvals, scattered vendor records, and
-              poor budget visibility by digitizing onboarding, requisitions, purchase orders, deliveries, and 5-star
-              evaluations.</p>
-            <p><strong>Architecture &amp; Security:</strong> ASP.NET Core 9.0 MVC, C#, EF Core (Pomelo), MySQL,
-              Bootstrap 5, and Chart.js. Features hybrid Cookie/JWT auth, BCrypt hashing, 5-role RBAC, budget
-              pre-encumbrance checks, iText7 PDF POs, and immutable audit trails.</p>
-          </div>
-
-          <div class="work-sample-item">
-            <h3 class="sub-heading">PhishCatch — URL Threat Detection Portal</h3>
-            <p><strong>Problem &amp; Objective:</strong> Helps everyday users spot deceptive phishing URLs through fast
-              automated analysis and clear security education.</p>
-            <p><strong>Architecture &amp; Features:</strong> Python, PHP 8+, MySQL (PDO), JavaScript, Chart.js, and
-              VirusTotal v3 REST API paired with local heuristics for brand spoofing, typosquatting, trap words, IP
-              hosts, and risky TLDs—plus a threat gauge and authenticated admin dashboard.</p>
-          </div>
-        </div>
-
-        <h2 id="sec-rubric" class="section-title">8. Ratings and Evaluation (Self-Assessment Rubric)</h2>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col" style="width: 28%;">Criterion</th>
-              <th scope="col" style="width: 54%;">Portfolio Readiness Check</th>
-              <th scope="col" style="width: 18%;">Self-Rating</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Cover Letter — Form &amp; Content</strong></td>
-              <td>Includes date, recipient block, honorific salutation with colon, structured body paragraphs, closing
-                with contact info, and signature space.</td>
-              <td class="tabular">[ 10/ 10 ]</td>
-            </tr>
-            <tr>
-              <td><strong>Cover Letter — Function &amp; Mechanics</strong></td>
-              <td>Clear audience and purpose, professional tone, proper grammar, and editorial serif typography.</td>
-              <td class="tabular">[ 20/ 20 ]</td>
-            </tr>
-            <tr>
-              <td><strong>Resume — Completeness</strong></td>
-              <td>Includes name, contact info, email, summary, education, software projects, and categorized technical
-                skills.</td>
-              <td class="tabular">[ 28/ 28 ]</td>
-            </tr>
-            <tr>
-              <td><strong>Portfolio Organization</strong></td>
-              <td>Follows UM CAED 500c sequence: Cover Page, TOC, Cover Letter, Resume, Artifacts, Professional Goals,
-                Work Samples, Evaluation.</td>
-              <td>Complete</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <footer class="page-footer">
-        <span>Abdillah Pangcatan Moti — Career Portfolio (CAED 500c)</span>
-        <span data-page-counter>Page 4 of 4</span>
-      </footer>
-    </section>
-
-  </div>
 </body>
 
 </html>

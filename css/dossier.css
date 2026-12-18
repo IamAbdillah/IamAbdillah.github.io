@@ -85,7 +85,19 @@ body {
 .toolbar-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.55rem;
+}
+
+.toolbar-status {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  margin-right: 0.25rem;
+}
+
+.toolbar-status.is-error {
+  color: var(--accent-maroon);
 }
 
 .toolbar-btn {
@@ -113,9 +125,14 @@ body {
   background-color: var(--accent-maroon-strong);
 }
 
-.toolbar-btn:hover:not(.toolbar-btn-primary) {
+.toolbar-btn:hover:not(:disabled):not(.toolbar-btn-primary) {
   border-color: var(--accent-maroon);
   color: var(--accent-maroon);
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 /* ==========================================================================
@@ -665,6 +682,47 @@ li {
     border-right: 0;
     border-bottom: 1px solid var(--border-hairline);
   }
+}
+
+/* ==========================================================================
+   PDF Export State (Locks exact A4 sheet dimensions on any viewport)
+   ========================================================================== */
+
+body.is-exporting-pdf {
+  padding: 0 !important;
+  background-color: var(--bg-paper) !important;
+}
+
+body.is-exporting-pdf .dossier-toolbar {
+  display: none !important;
+}
+
+body.is-exporting-pdf .page {
+  width: 210mm !important;
+  height: 297mm !important;
+  min-height: 297mm !important;
+  margin: 0 !important;
+  padding: 14mm 16mm 11mm 16mm !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+
+body.is-exporting-pdf .cover-highlights {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+body.is-exporting-pdf .highlight-col {
+  border-right: 1px solid var(--border-hairline) !important;
+  border-bottom: 0 !important;
+}
+
+body.is-exporting-pdf .highlight-col:last-child {
+  border-right: 0 !important;
+}
+
+body.is-exporting-pdf .goals-grid,
+body.is-exporting-pdf .samples-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 }
 
 /* ==========================================================================
