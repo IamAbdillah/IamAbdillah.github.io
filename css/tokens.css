@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Design Tokens — Abdillah Pangcatan Moti Portfolio
+   Grounded in UM Maroon + Brushed Brass + Warm Archival Paper (OKLCH)
+   ========================================================================== */
+
+:root {
+  /* Color Palette — Warm Tinted Neutrals (no pure #000 or #fff) */
+  --bg-canvas: oklch(97.6% 0.007 72);
+  --bg-paper: oklch(99.1% 0.004 72);
+  --bg-subtle: oklch(94.6% 0.011 66);
+  --bg-obsidian: oklch(18.5% 0.024 18);
+  --bg-obsidian-elevated: oklch(23.5% 0.028 18);
+
+  /* Ink / Foreground */
+  --ink-primary: oklch(21% 0.019 20);
+  --ink-secondary: oklch(39% 0.018 24);
+  --ink-muted: oklch(50% 0.015 32);
+  --ink-on-dark: oklch(96.5% 0.007 72);
+  --ink-on-dark-muted: oklch(78% 0.014 64);
+
+  /* Brand Accents — UM Oxblood Maroon & Brushed Brass */
+  --accent-maroon: oklch(35.5% 0.138 17);
+  --accent-maroon-strong: oklch(28.5% 0.128 17);
+  --accent-maroon-tint: oklch(94.2% 0.022 20);
+  --accent-brass: oklch(65% 0.098 76);
+  --accent-brass-text: oklch(44% 0.092 68);
+  --accent-brass-on-dark: oklch(79% 0.096 78);
+
+  /* Structural Borders */
+  --border-hairline: oklch(87.2% 0.013 58);
+  --border-strong: oklch(74% 0.022 44);
+  --border-on-dark: oklch(33% 0.03 20);
+
+  /* Typography */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.02rem;
+  --text-lg: 1.18rem;
+  --text-xl: clamp(1.32rem, 1.8vw, 1.55rem);
+  --text-2xl: clamp(1.85rem, 3.1vw, 2.65rem);
+  --text-hero: clamp(2.65rem, 5.2vw, 4.55rem);
+
+  /* Layout & Spacing Rhythm */
+  --container-max: 74rem;
+  --measure: 62ch;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --space-section: clamp(4.25rem, 8.5vw, 7.25rem);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Motion — transform & opacity only, exponential ease-out */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-reveal: 560ms;
+}
